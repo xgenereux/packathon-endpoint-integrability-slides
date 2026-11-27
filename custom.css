@@ -1,0 +1,523 @@
+/* Overlay on the built-in "white" reveal.js theme. The base (typography, top rule, two-level
+   titles, code boxes, blue title slide, plan slides, chevron pipeline) is adapted from the
+   overrides of the Zillertal Drinfeld-modules deck, built with the same tool; the rest is
+   specific to this deck. Canvas: 960x700, `center: false`. Titles are one-level since the fifth
+   revision (see the end of the file). */
+
+:root {
+  --accent: #0073a3;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --bg-code: #f8fafc;
+  --border-code: #e2e8f0;
+  /* The colour code of the split, as in the plot and the diagram. */
+  --mid: #d9ead3;      --mid-dark: #38761d;
+  --zero: #f4cccc;     --zero-dark: #a61c00;
+  --inf: #cfe2f3;      --inf-dark: #1155cc;
+}
+
+/* ── Base typography ── */
+.reveal {
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  font-size: 28px;
+  color: var(--text-dark);
+}
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  text-transform: none;
+  text-align: left;
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: normal;
+}
+.reveal .slides section h1,
+.reveal .slides section h2 {
+  font-size: 1.3em;
+  margin: 0 0 0.5em 0;
+}
+/* Former two-level titles (`##` under the part); unused since the fifth revision. */
+.reveal .slides section h3 {
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin: 0 0 0.8em 0;
+}
+.reveal .slides section h2:has(+ h3) { margin-bottom: 0.1em; }
+
+.reveal .slides section {
+  text-align: left;
+  padding: 14px 29px;
+  box-sizing: border-box;
+}
+/* Thin accent rule across the top of every slide. */
+.reveal .slides section:not(.stack)::before {
+  content: "";
+  display: block;
+  height: 1.5px;
+  background: var(--accent);
+  margin-bottom: 0.6em;
+}
+
+/* ── Content ── */
+.reveal ul, .reveal ol {
+  font-size: 0.9em;
+  font-weight: 300;
+  line-height: 1.5;
+  margin: 0;
+  padding-left: 1.2em;
+}
+.reveal ul ul { font-size: 1em; }
+.reveal ul li, .reveal ol li { margin-bottom: 0.25em; }
+.reveal li p { margin: 0; font-size: 1em; }
+.reveal p {
+  font-size: 0.9em;
+  font-weight: 300;
+  line-height: 1.5;
+  margin: 0.4em 0;
+}
+.reveal strong, .reveal b { font-weight: 600; color: var(--text-dark); }
+.reveal em { font-style: italic; }
+.reveal a { color: var(--accent); font-weight: 600; }
+.reveal .katex-display { margin: 0.4em 0; }
+
+/* ── Code blocks ── */
+.reveal pre {
+  font-size: 0.68em;
+  width: 100%;
+  margin: 0.5em 0;
+  box-shadow: none;
+  border: 1px solid var(--border-code);
+  border-radius: 6px;
+  background: var(--bg-code);
+}
+.reveal pre code {
+  padding: 0.6em 1em;
+  background: var(--bg-code);
+  line-height: 1.45;
+  max-height: none;
+  white-space: pre;
+}
+/* Lean in hand-written `html` blocks (the slides are not elaborated): keyword, tactic, comment,
+   and the line added at the current step. */
+.reveal pre.lean .kw { font-weight: 700; color: #cf222e; }
+.reveal pre.lean .tac { font-weight: 700; color: #0550ae; }
+.reveal pre.lean .cm { color: var(--text-muted); }
+.reveal pre.lean .new { background: #fde68a; border-radius: 3px; }
+
+/* ── Inline code (not the maths, which Verso also emits as <code class="math">) ── */
+.reveal code:not(.math) {
+  font-size: 0.9em;
+  background: #f1f5f9;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+.reveal pre code:not(.math) { font-size: 1em; padding: 0.6em 1em; border-radius: 0; }
+.reveal code.math { background: none; padding: 0; }
+
+/* ── Blockquotes: a callout ── */
+.reveal blockquote {
+  font-size: 0.9em;
+  border-left: 4px solid var(--accent);
+  padding: 0.3em 0.8em;
+  margin: 0.6em 0;
+  background: #f0f9ff;
+  border-radius: 0 6px 6px 0;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  font-style: normal;
+}
+.reveal blockquote p { margin: 0.2em 0; font-size: 1em; }
+
+/* A muted footnote line. */
+.reveal p.note { font-size: 0.72em; color: var(--text-muted); margin-top: 0.8em; }
+
+/* ── Images: the plot is wide, the default would shrink it ── */
+.reveal section img { border: none; box-shadow: none; background: none; }
+.reveal .plot svg, .reveal .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+/* ── Blue slides (title, backup divider) ── */
+.reveal .slides section[data-background-color]::before { display: none; }
+.reveal .slides section[data-background-color="#0073a3" i] {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 14px 58px;
+}
+.reveal .slides section[data-background-color="#0073a3" i] h2 {
+  color: #ffffff;
+  font-size: 2em;
+  font-weight: 300;
+  margin-bottom: 0.6em;
+}
+.reveal .slides section[data-background-color="#0073a3" i] p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1em;
+}
+.reveal .slides section[data-background-color="#0073a3" i] strong { color: #ffffff; }
+.reveal .slides section[data-background-color="#0073a3" i] code:not(.math) {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* ── Plan slides: `:::class "toc" "toc-focus-N"` around the ordered list ── */
+.reveal ol.toc { font-size: 1.15em; line-height: 1.4; margin-top: 0.8em; }
+.reveal ol.toc > li { margin-bottom: 1.1em; transition: opacity 0.5s ease; }
+.reveal ol.toc.toc-focus-1 > li:not(:nth-child(1)),
+.reveal ol.toc.toc-focus-2 > li:not(:nth-child(2)),
+.reveal ol.toc.toc-focus-3 > li:not(:nth-child(3)),
+.reveal ol.toc.toc-focus-4 > li:not(:nth-child(4)) { opacity: 0.25; }
+
+/* ── Tables ── */
+.reveal table { font-size: 0.75em; border-collapse: collapse; margin: 0.5em 0; }
+.reveal table th {
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  padding: 0.35em 0.8em;
+  text-align: left;
+}
+.reveal table th code:not(.math) { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.reveal table td {
+  padding: 0.3em 0.8em;
+  border-bottom: 1px solid var(--border-code);
+  vertical-align: top;
+}
+.reveal table tr:nth-child(even) td { background: #f8fafc; }
+.reveal table td p, .reveal table th p { margin: 0; font-size: 1em; line-height: 1.35; }
+/* The two small decision tables, side by side. */
+.reveal .decide { display: flex; gap: 1.2em; align-items: flex-start; }
+.reveal .decide > div { flex: 1; }
+.reveal .decide p.cap { font-size: 0.82em; font-weight: 600; margin: 0.3em 0 0 0; }
+.reveal .decide table { font-size: 0.68em; width: 100%; }
+
+/* ── Colour code: middle / end at 0⁺ / end at +∞ ── */
+.reveal .c-mid, .reveal .c-zero, .reveal .c-inf {
+  border-radius: 4px;
+  padding: 0.02em 0.35em;
+  font-weight: 400;
+}
+.reveal .c-mid { background: var(--mid); }
+.reveal .c-zero { background: var(--zero); }
+.reveal .c-inf { background: var(--inf); }
+
+/* ── The four steps: chevrons. Each label is a `custom` fragment, so all four are there from
+   the start and stepping only changes their state: upcoming (grey), current (accent), done. ── */
+.reveal .pipeline {
+  display: flex;
+  list-style: none;
+  gap: 0.2em;
+  padding: 0;
+  margin: 0.2em 0 0.7em 0;
+  font-size: 0.8em;
+}
+.reveal .pipeline > li {
+  flex: 1;
+  margin: 0;
+  padding: 0.3em 0.6em 0.3em 1.3em;
+  text-align: center;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: var(--text-muted);
+  clip-path: polygon(0 0, calc(100% - 0.8em) 0, 100% 50%,
+                     calc(100% - 0.8em) 100%, 0 100%, 0.8em 50%);
+}
+.reveal .pipeline > li:first-child {
+  clip-path: polygon(0 0, calc(100% - 0.8em) 0, 100% 50%,
+                     calc(100% - 0.8em) 100%, 0 100%);
+}
+.reveal .pipeline > li p { margin: 0; font-size: 1em; line-height: 1.4; }
+.reveal .pipeline > li:has(.visible) { background: #bae6fd; color: var(--text-dark); }
+.reveal .pipeline > li:has(.current-fragment) { background: var(--accent); color: #ffffff; }
+/* A static pipeline marking the step a slide is about. */
+.reveal .pipeline.at-2 > li:nth-child(2), .reveal .pipeline.at-3 > li:nth-child(3),
+.reveal .pipeline.at-4 > li:nth-child(4) { background: var(--accent); color: #fff; }
+.reveal .pipeline.small { font-size: 0.6em; margin-bottom: 0.5em; }
+
+/* The steps of the running example under the chevrons: one row per step. Verso puts the class
+   on the paragraph itself (`<p class="fragment steps">`). */
+.reveal p.steps { margin: 0.25em 0; }
+.reveal .steps .step {
+  display: inline-block;
+  min-width: 5.2em;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ── The running example, pinned in a box at the top right of the part 2 slides ── */
+.reveal p.run-box {
+  box-sizing: border-box;
+  width: 330px;
+  margin: -86px 0 10px auto;
+  padding: 0.25em 0.8em 0.35em;
+  font-size: 0.62em;
+  line-height: 1.35;
+  text-align: center;
+  background: #f0f9ff;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+}
+.reveal p.run-box .run-label {
+  display: block;
+  text-align: left;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Triples (a, k, u), written as maths, in a soft box. */
+.reveal .triple {
+  display: inline-block;
+  background: #f1f5f9;
+  border-radius: 4px;
+  padding: 0 0.25em;
+}
+
+/* Two columns. */
+.reveal .cols { display: flex; gap: 1.5em; align-items: flex-start; }
+.reveal .cols > * { flex: 1; min-width: 0; }
+
+/* Conclusion: the three ideas. */
+.reveal ul.ideas > li { margin-bottom: 0.6em; }
+.reveal .slides section[data-background-color="#0073a3" i] h2 code:not(.math) {
+  background: none;
+  padding: 0;
+  font-size: 0.85em;
+}
+/* The highlight plugin wraps blocks in a shadowed wrapper; keep only the bordered box. */
+.reveal pre.code-wrapper { box-shadow: none; }
+/* Code boxes: full width, left-aligned, larger than the theme's default. */
+.reveal pre.lean {
+  width: 100% !important;
+  margin: 0.5em 0 !important;
+  box-sizing: border-box;
+  font-size: 0.78em;
+}
+
+/* ── Fixes after the first screenshots ── */
+.reveal pre, .reveal code:not(.math) {
+  font-family: 'SF Mono', Menlo, Monaco, Consolas, monospace;
+}
+/* Backup slides: long lemma statements in a smaller box. */
+.reveal pre.lean.small { font-size: 0.56em; }
+/* The step names hang to the left of their caption: the label is exactly as wide as the indent
+   (no space follows it in the source). */
+.reveal p.steps { padding-left: 5.4em; text-indent: -5.4em; margin: 0.35em 0; }
+.reveal .steps .step { width: 5.4em; min-width: 0; text-indent: 0; }
+/* The running-example box has the same size on every slide. */
+.reveal p.run-box { height: 66px; margin: -84px 0 18px auto; display: flex; flex-direction: column;
+  justify-content: center; }
+.reveal p.run-box .run-body { display: block; }
+/* A list in two columns. */
+.reveal ul.two-col { columns: 2; column-gap: 2em; }
+.reveal ul.two-col > li { break-inside: avoid; }
+/* Lines added to a code block at a later step take no room until they appear. */
+.reveal pre .fragment:not(.visible) { display: none; }
+/* The three stages of the Φ₁ slide, stacked in place, left-aligned. */
+.reveal .stages > * { margin: 0; width: 100%; text-align: left; }
+.reveal .stages p { margin: 0.3em 0; }
+.reveal table th { white-space: nowrap; }
+.reveal pre { box-shadow: none !important; }
+.reveal pre code:not(.math) { background: transparent; }
+.reveal .c-end { border-radius: 4px; padding: 0.02em 0.35em; font-weight: 400;
+  background: #e2e8f0; }
+.reveal table.byhand td:nth-child(n+2) { white-space: nowrap; }
+/* VersoSlides' slides-highlight.css (loaded after this file) sizes non-Lean code at 0.55em,
+   95% wide, with a selector of specificity (0,2,2): outrank it. */
+.reveal .slides pre.lean {
+  font-size: 0.72em;
+  max-width: 100%;
+  width: 100%;
+  padding: 0;
+}
+.reveal .slides pre.lean.small { font-size: 0.56em; }
+/* The second column of the "not done" table holds a line of code: give it room. */
+.reveal table.notdone { width: 100%; font-size: 0.7em; }
+.reveal table.notdone td:nth-child(1) { width: 42%; }
+/* The Classify table (Verso puts the class on the table itself). */
+.reveal table.classify { width: 100%; }
+.reveal table.classify td:nth-child(1) { width: 24%; }
+.reveal table.classify td:nth-child(2) { width: 40%; }
+/* A display formula inside a hand-written `html` block. */
+.reveal p.disp { text-align: center; margin: 0.4em 0; font-size: 0.8em; }
+/* The decision tables: conditions on two lines, not three. */
+.reveal .decide td, .reveal .decide th { padding: 0.3em 0.5em; }
+.reveal .decide td { white-space: nowrap; }
+.reveal .decide td:first-child { white-space: normal; width: 6.8em; }
+.reveal .decide { gap: 0.8em; }
+.reveal .slides .decide table { font-size: 0.66em; }
+.reveal .slides .decide p.cap { font-size: 0.72em; white-space: nowrap; }
+/* The three rules of the Bound step, in one display. */
+.reveal .rules { font-size: 0.72em; }
+/* Subtitles have a fixed height, so that one with maths does not push the pinned box down. */
+.reveal .slides section h3 { height: 1.3em; line-height: 1.3em; }
+
+/* ── Third revision ── */
+/* The bar of run 2: a static current step (Split), or Split done before the indexed steps. */
+.reveal .pipeline.at-1 > li:nth-child(1) { background: var(--accent); color: #fff; }
+.reveal .pipeline > li.done { background: #bae6fd; color: var(--text-dark); }
+.reveal .pipeline.from-split:not(:has(.visible)) > li.done { background: var(--accent); color: #fff; }
+/* The map of the four steps: one column under each chevron. */
+.reveal .map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; font-size: 0.72em;
+  margin: 0.2em 0 0.8em 0; }
+.reveal .map > div { background: var(--bg-code); border: 1px solid var(--border-code);
+  border-radius: 6px; padding: 0.5em 0.6em; text-align: center; }
+.reveal .map p { margin: 0; font-size: 1em; line-height: 1.35; }
+.reveal .map p.arrow { color: var(--accent); font-weight: 600; margin: 0.15em 0; }
+.reveal .map p.out { font-weight: 400; }
+/* The state of a run: always the same place, near the bottom, with the blue of the run box. */
+.reveal .slides section p.run-state {
+  position: absolute; top: 604px; left: 29px; right: 29px; margin: 0;
+  box-sizing: border-box; padding: 0.35em 0.8em; font-size: 0.72em; line-height: 1.4;
+  background: #f0f9ff; border: 2px solid var(--accent); border-radius: 8px;
+}
+.reveal p.run-state .run-label { font-weight: 600; color: var(--accent); margin-right: 0.8em; }
+/* The Classify table: four columns. */
+.reveal table.classify td:nth-child(1) { width: 19%; }
+.reveal table.classify td:nth-child(2) { width: 24%; }
+.reveal table.classify td:nth-child(3) { width: 25%; }
+/* Cells of the decision tables read by an example: run 1 (solid), the cofactor of g (dashed). */
+.reveal .decide td.used1 { outline: 2.5px solid var(--accent); outline-offset: -3px; }
+.reveal .decide td.used2 { outline: 2.5px dashed #a16207; outline-offset: -3px; }
+.reveal .mark2 { border: 2px dashed #a16207; border-radius: 4px; padding: 0 0.25em; }
+/* The rule's metaprogram, which the audience need not read. */
+.reveal .slides pre.lean.muted { font-size: 0.6em; color: var(--text-muted); }
+/* Goals and traces under the bar of run 2. */
+.reveal .slides pre.lean.goals { font-size: 0.6em; margin: 0.3em 0 !important; }
+.reveal .slides pre.lean.trace { font-size: 0.56em; margin: 0.3em 0 !important; color: #475569; }
+.reveal .stages p.obj { text-align: center; font-size: 1.05em; margin: 0.5em 0 0.4em; }
+/* The six goals of the project. */
+.reveal table.sixgoals { width: 100%; }
+.reveal table.sixgoals td:nth-child(1) { width: 27%; }
+.reveal table.sixgoals td:nth-child(3) { width: 12%; white-space: nowrap; }
+/* Inline code does not break across lines in running text and in the narrow tables. */
+.reveal p code:not(.math), .reveal li code:not(.math),
+.reveal table.classify code:not(.math), .reveal table.sixgoals code:not(.math) { white-space: nowrap; }
+.reveal .slides pre.lean.compact { font-size: 0.64em; }
+/* Leftover goals: the object to look at, with the accent on the left. */
+.reveal .slides pre.lean.goals { font-size: 0.62em; border-left: 4px solid var(--accent); }
+.reveal .decide th .c-inf, .reveal .decide th .c-zero { color: var(--text-dark); font-weight: 600; }
+.reveal .slides .decide td:first-child { white-space: nowrap; width: auto; }
+.reveal .slides .decide table { font-size: 0.62em; }
+.reveal .slides .decide > div { min-width: 0; }
+.reveal .slides .decide { gap: 1.6em; }
+.reveal .diagram svg { width: 620px; }
+.reveal .slides .decide { justify-content: space-between; }
+.reveal .slides .decide > div { flex: none; }
+.reveal .slides .decide table { width: auto; }
+.reveal .slides .decide table { font-size: 0.6em; }
+
+/* ── Fourth revision ── */
+/* The strip "On the example": a little higher, to leave the last line to the closing question. */
+.reveal .slides section p.run-state { top: 588px; white-space: nowrap; }
+/* The question which ends a part: always the last line of the slide, at the same place. */
+.reveal .slides section p.next-q {
+  position: absolute; top: 646px; left: 29px; right: 29px; margin: 0;
+  font-size: 0.8em; font-weight: 400; color: var(--accent);
+}
+/* The name of a lemma, under its display. */
+.reveal p.lemma { text-align: center; margin: 0 0 0.4em 0; font-size: 0.75em; }
+/* A one-line aside under a list. */
+.reveal p.aside { font-size: 0.8em; margin-top: 0.6em; }
+/* Two parallel cases, each a display and a verdict. */
+.reveal .pair > div { margin: 0.9em 0; }
+.reveal .pair p.disp-l { margin: 0 0 0.2em 0; font-size: 0.9em; }
+.reveal .pair p.disp-l .katex-display { text-align: left; margin: 0; }
+.reveal .pair p.disp-l .katex-display > .katex { text-align: left; }
+.reveal .pair p.verdict { margin: 0 0 0 1.5em; font-size: 0.8em; }
+/* The Decide slide: the line under the right-hand table, and the line under both. */
+.reveal .decide p.under { font-size: 0.6em; margin: 0.5em 0 0 0; line-height: 1.4; }
+.reveal p.otherwise { font-size: 0.75em; margin: 0.2em 0; }
+.reveal .slides pre.lean.split { font-size: 0.62em; }
+.reveal table.classify { font-size: 0.72em; }
+.reveal table.classify td:nth-child(1) { width: 16%; }
+.reveal table.classify td:nth-child(2) { width: 31%; }
+.reveal table.classify td:nth-child(3) { width: 27%; }
+.reveal .decide p.under { width: 0; min-width: 100%; }
+/* The label of the line under the right-hand table hangs to the left of its text. */
+.reveal .decide p.under { display: flex; gap: 0.4em; align-items: baseline; }
+.reveal .decide p.under .mark2 { flex: none; }
+
+/* ── Fifth revision ── */
+/* One-level titles, at the same place on every slide, on one line. */
+.reveal .slides section h2 { margin: 0 0 0.6em 0; height: 1.25em; line-height: 1.25em;
+  white-space: nowrap; }
+.reveal .slides section[data-background-color] h2 { height: auto; }
+/* The pinned example: beside the title. */
+.reveal p.run-box { width: 370px; height: 66px; margin: -80px 0 14px auto; }
+/* "Four steps" is an auto-animate pair: the example sits in the middle of the first slide and
+   flies into the box of the second. The two pieces keep the same computed font size on both
+   slides (only the KaTeX inside is shrunk in the box), so that reveal.js animates them by a
+   uniform scale; they are inline-blocks so that the transform applies. */
+.reveal span[data-id^="run-"] { display: inline-block; position: relative; z-index: 2;
+  white-space: nowrap; }
+.reveal p.ex-centre { text-align: center; font-size: 1.3em; margin: 200px 0 0 0; }
+.reveal p.ex-centre span[data-id^="run-"] { height: 1.6em; line-height: 1.6em; }
+.reveal p.ex-centre span[data-id="run-cond"] { margin-left: 1em; }
+.reveal p.run-box.fly { flex-direction: row; flex-wrap: wrap; justify-content: center;
+  align-content: center; overflow: visible; }
+.reveal p.run-box.fly > .run-label { flex-basis: 100%; }
+.reveal p.run-box.fly > span[data-id^="run-"] { font-size: calc(1.3em / 0.62);
+  height: calc(1.6em * 0.62 / 1.3); line-height: calc(1.6em * 0.62 / 1.3); }
+.reveal p.run-box.fly > span[data-id="run-cond"] { margin-left: calc(1em * 0.62 / 1.3); }
+.reveal p.run-box.fly > span[data-id^="run-"] .katex { font-size: calc(1.21em * 0.62 / 1.3); }
+/* Labelled rows: a label on the left, its text on the right. */
+.reveal .oblig { margin-top: 1.4em; }
+.reveal .oblig p { display: grid; grid-template-columns: 6.5em 1fr; gap: 1em; align-items: baseline;
+  font-size: 1em; margin: 1em 0; }
+.reveal .oblig p > span:first-child { justify-self: start; }
+.reveal .oblig.two-kinds { margin-top: 0.6em; }
+.reveal .oblig.two-kinds p { grid-template-columns: 10.5em 1fr; font-size: 0.85em; margin: 0.6em 0; }
+/* The two cases at an end, in the same shape. */
+.reveal .cases .case { border-left: 4px solid var(--accent); background: #f8fafc;
+  border-radius: 0 6px 6px 0; padding: 0.35em 0.9em; margin: 0.3em 0 0.9em; }
+.reveal .cases p { margin: 0.2em 0; font-size: 0.78em; }
+.reveal .cases .case-n { font-weight: 600; color: var(--accent); margin-right: 0.7em; }
+.reveal .cases p.disp { font-size: 0.72em; margin: 0.1em 0; }
+.reveal .cases p.lemma { font-size: 0.62em; margin: 0 0 0.2em 0; }
+/* The ends and their changes of variables. */
+.reveal table.ends { width: 100%; font-size: 0.8em; margin-top: 0.8em; }
+.reveal table.ends td { padding: 0.45em 0.8em; }
+/* The atoms, in two columns: exact, upper bound only. */
+.reveal .atoms { display: flex; gap: 2em; margin-top: 0.6em; }
+.reveal .atoms > div { flex: 1; }
+.reveal .atoms p.cap { font-weight: 600; font-size: 0.8em; color: var(--accent); margin: 0 0 0.3em 0; }
+.reveal .atoms ul { font-size: 0.85em; }
+/* The three rules for triples, one per row. */
+.reveal .rules3 { margin-top: 1em; }
+.reveal .rules3 .rule { display: grid; grid-template-columns: 5em 21em 1fr; gap: 0.8em;
+  align-items: baseline; font-size: 0.78em; margin: 0 0 1.4em 0; }
+.reveal .rules3 .rl { color: var(--text-muted); font-weight: 400; }
+/* A walk through an example: one step per row, the current one in full colour. */
+.reveal .walk { margin-top: 0.3em; }
+.reveal .walk .wstep { display: grid; grid-template-columns: 1.5em 10.5em 1fr; gap: 0.6em;
+  align-items: baseline; font-size: 0.72em; line-height: 1.4; padding: 0.35em 0;
+  border-top: 1px solid var(--border-code); }
+.reveal .walk .wn { font-weight: 600; color: #fff; background: var(--accent); border-radius: 50%;
+  width: 1.5em; height: 1.5em; line-height: 1.5em; text-align: center; }
+.reveal .walk .wl { font-weight: 600; color: var(--accent); }
+.reveal .walk .wstep.visible:not(.current-fragment) { opacity: 0.45; }
+.reveal .walk.sums .wstep { grid-template-columns: 6.5em 1fr; }
+.reveal p.at-end { font-size: 0.78em; margin: 0.5em 0 0.1em; }
+.reveal .slides pre.lean.compact { margin: 0.3em 0 !important; }
+.reveal .oblig.two-kinds p { grid-template-columns: 11.5em 1fr; }
+.reveal .oblig p > span:first-child { white-space: nowrap; }
+.reveal .rules3 .rule { grid-template-columns: 4.5em 22em 1fr; font-size: 0.76em; }
+.reveal .rules3 .katex-html { white-space: nowrap; }
+.reveal .walk .katex-html { white-space: nowrap; }
+.reveal .walk .wstep { grid-template-columns: 1.5em 12em 1fr; }
+.reveal .walk.sums .wstep { grid-template-columns: 5.5em 1fr; font-size: 0.7em; padding: 0.25em 0; }
+.reveal .walk.sums + p.aside { font-size: 0.72em; margin-top: 0.3em; }
+.reveal .pair p.disp-l { font-size: 0.82em; }
+.reveal .rules3 .rule { grid-template-columns: 4.5em 25em 1fr; font-size: 0.72em; }
+.reveal .oblig:not(.two-kinds) p { font-size: 0.92em; }
+
+/* ── Sixth revision ── */
+/* A goal left and the message which says why: a label and a caption, then the message. */
+.reveal .why .why-h { display: grid; grid-template-columns: 11.5em 1fr; gap: 0.8em; align-items: baseline;
+  font-size: 0.72em; margin: 0.35em 0 0.1em 0; }
+.reveal .why .why-h > span:first-child { justify-self: start; white-space: nowrap; }
+.reveal .slides pre.lean.msg { font-size: 0.55em; margin: 0.15em 0 !important; color: #334155; }
+.reveal .slides pre.lean.msg code { padding: 0.4em 0.7em; line-height: 1.32; }
