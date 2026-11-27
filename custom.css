@@ -505,3 +505,27 @@
 .reveal .why .why-h > span:first-child { justify-self: start; white-space: nowrap; }
 .reveal .slides pre.lean.msg { font-size: 0.55em; margin: 0.15em 0 !important; color: #334155; }
 .reveal .slides pre.lean.msg code { padding: 0.4em 0.7em; line-height: 1.32; }
+
+/* ── Sixth revision ── */
+/* The decision as one table, read from the strongest factor down: the exponential, then the
+   power, then the logarithm. The two column groups are the two cases at an end. */
+.reveal table.ladder { font-size: 0.62em; width: 100%; margin: 0.9em 0 0.4em 0; }
+.reveal table.ladder th, .reveal table.ladder td { padding: 0.5em 0.45em; vertical-align: middle; }
+.reveal table.ladder thead tr:first-child th { padding-bottom: 0.1em; }
+.reveal table.ladder thead tr:last-child th { padding-top: 0.25em; }
+.reveal table.ladder th .c-inf, .reveal table.ladder th .c-zero { color: var(--text-dark); font-weight: 600; }
+.reveal table.ladder th .th-note { font-weight: 300; }
+.reveal table.ladder td { white-space: nowrap; }
+.reveal table.ladder .grp { border-left: 2px solid #fff; }
+.reveal table.ladder td.grp { border-left-color: var(--border-code); }
+.reveal table.ladder td.q { font-weight: 600; }
+.reveal table.ladder td.q > div { display: flex; gap: 0.6em; align-items: center; }
+.reveal table.ladder td.q .n { flex: none; font-weight: 600; color: #fff; background: var(--accent);
+  border-radius: 50%; width: 1.5em; height: 1.5em; line-height: 1.5em; text-align: center; }
+.reveal table.ladder td.q .eg { display: block; font-weight: 300; font-size: 0.88em; color: var(--text-muted); }
+.reveal table.ladder td.all { text-align: center; }
+/* The cell read by the example under the table: outlined when the example appears. */
+.reveal .slides table.ladder td.fragment { opacity: 1; visibility: inherit; }
+.reveal table.ladder td.used2.visible { outline: 2.5px dashed #a16207; outline-offset: -3px; }
+.reveal p.ladder-ex { display: flex; gap: 0.5em; align-items: baseline; font-size: 0.68em; margin: 0.9em 0 0 0; }
+.reveal p.ladder-ex .mark2 { flex: none; }

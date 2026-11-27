@@ -255,38 +255,27 @@ How each elementary factor is placed on the scale:
 <div class="wstep fragment" data-fragment-index="2"><span class="wn">2</span><span class="wl">Substitute the bound for <code class="math inline">f</code></span><span class="wb">No rule bounds <code>f (-t)</code> (<code class="math inline">f</code> is opaque); <code>hb</code> replaces <code class="math inline">f</code> by <code class="math inline">1</code>:<br><code class="math inline">1 \cdot t^{-1/2}\; e^{-t}</code>.</span></div>
 <div class="wstep fragment" data-fragment-index="3"><span class="wn">3</span><span class="wl">Place each factor on the scale</span><span class="wb"><code class="math inline">1</code> is <code class="math inline">(0, 0, 0)</code>; <code class="math inline">t^{-1/2}</code> is <code class="math inline">(1, 0, 0)^{-1/2} = (-\tfrac12, 0, 0)</code>, exact; <code class="math inline">e^{-t}</code> is <code class="math inline">(0, 0, -t)</code>, exact.</span></div>
 <div class="wstep fragment" data-fragment-index="4"><span class="wn">4</span><span class="wl">Normalise</span><span class="wb"><code class="math inline">(0, 0, 0)\cdot(-\tfrac12, 0, 0)\cdot(0, 0, -t) = (-\tfrac12,\ 0,\ -t)</code>, exact.</span></div>
-<div class="wstep fragment" data-fragment-index="5"><span class="wn">5</span><span class="wl">Decide</span><span class="wb">At <span class="c-inf"><code class="math inline">+\infty</code></span>, <code class="math inline">-t</code> blows up with coefficient <code class="math inline">-1 &lt; 0</code>: <code class="math inline">e^{u}</code> decays, integrable. At <span class="c-zero"><code class="math inline">0^+</code></span>, <code class="math inline">u</code> is bounded and <code class="math inline">a = -\tfrac12 &gt; -1</code>: integrable. The middle: the bound is continuous. <strong>No goal is left.</strong></span></div>
+<div class="wstep fragment" data-fragment-index="5"><span class="wn">5</span><span class="wl">Decide</span><span class="wb">At <span class="c-inf"><code class="math inline">+\infty</code></span>, <code class="math inline">e^{-t}</code> decays: integrable. At <span class="c-zero"><code class="math inline">0^+</code></span>, <code class="math inline">e^{-t}</code> is only bounded, and <code class="math inline">-1 &lt; a = -\tfrac12</code>: integrable. The middle: the bound is continuous. <strong>No goal is left.</strong></span></div>
 </div>
 ```
 
 # Read the exponents
 
-:::class "rows"
-* $`e^u` *decays*: some $`c\,t^p` blows up with $`c < 0`; faster ones have $`c \le 0`.
-* $`u` *bounded above*: every $`c\,t^p` which blows up has $`c \le 0`.
-:::
+In $`t^{a}\,|\log t|^{k}\,e^{u}` the strongest factor decides: take the first row which applies.
 
 ```html
-<div class="decide">
-<div>
-<p class="cap">Integrable</p>
-<table><thead><tr><th></th><th><span class="c-inf">at <code class="math inline">+\infty</code></span></th><th><span class="c-zero">at <code class="math inline">0^+</code></span></th></tr></thead>
+<table class="ladder">
+<thead>
+<tr><th rowspan="2"></th><th colspan="2">integrable</th><th colspan="2" class="grp">bounded <span class="th-note">(next to an integrable factor)</span></th></tr>
+<tr><th><span class="c-inf">at <code class="math inline">+\infty</code></span></th><th><span class="c-zero">at <code class="math inline">0^+</code></span></th><th class="grp"><span class="c-inf">at <code class="math inline">+\infty</code></span></th><th><span class="c-zero">at <code class="math inline">0^+</code></span></th></tr>
+</thead>
 <tbody>
-<tr><td><code class="math inline">e^u</code> decays</td><td>always</td><td>always</td></tr>
-<tr><td><code class="math inline">u</code> bounded<br>above</td><td><code class="math inline">a &lt; -1</code>, or<br><code class="math inline">a = -1</code> and <code class="math inline">k &lt; -1</code></td><td><code class="math inline">-1 &lt; a</code>, or<br><code class="math inline">a = -1</code> and <code class="math inline">k &lt; -1</code></td></tr>
+<tr><td class="q"><div><span class="n">1</span><span><code class="math inline">e^{u}</code> decays<span class="eg">as <code class="math inline">e^{-t}</code> at <code class="math inline">+\infty</code>, or <code class="math inline">e^{-1/t}</code> at <code class="math inline">0^+</code></span></span></div></td><td colspan="4" class="all">always, whatever <code class="math inline">a</code> and <code class="math inline">k</code></td></tr>
+<tr><td class="q"><div><span class="n">2</span><span><code class="math inline">e^{u}</code> only bounded: <code class="math inline">t^{a}</code> decides<span class="eg">as <code class="math inline">e^{-t}</code> at <code class="math inline">0^+</code>, or no exponential</span></span></div></td><td><code class="math inline">a &lt; -1</code></td><td><code class="math inline">-1 &lt; a</code></td><td class="grp fragment custom used2" data-fragment-index="1"><code class="math inline">a &lt; 0</code></td><td><code class="math inline">0 &lt; a</code></td></tr>
+<tr><td class="q"><div><span class="n">3</span><span>a tie: <code class="math inline">|\log t|^{k}</code> decides</span></div></td><td><code class="math inline">a = -1,\ k &lt; -1</code></td><td><code class="math inline">a = -1,\ k &lt; -1</code></td><td class="grp"><code class="math inline">a = 0,\ k \le 0</code></td><td><code class="math inline">a = 0,\ k \le 0</code></td></tr>
 </tbody></table>
-</div>
-<div>
-<p class="cap">Only bounded (next to an integrable factor)</p>
-<table><thead><tr><th></th><th><span class="c-inf">at <code class="math inline">+\infty</code></span></th><th><span class="c-zero">at <code class="math inline">0^+</code></span></th></tr></thead>
-<tbody>
-<tr><td><code class="math inline">e^u</code> decays</td><td>always</td><td>always</td></tr>
-<tr><td><code class="math inline">u</code> bounded<br>above</td><td class="used2"><code class="math inline">a &lt; 0</code>, or<br><code class="math inline">a = 0</code> and <code class="math inline">k \le 0</code></td><td><code class="math inline">0 &lt; a</code>, or<br><code class="math inline">a = 0</code> and <code class="math inline">k \le 0</code></td></tr>
-</tbody></table>
-<p class="under fragment" data-fragment-index="1"><span class="mark2">Next to <code class="math inline">g</code></span><span><code class="math inline">x/(1+x^2)</code> is <code class="math inline">(-1, 0, 0)</code>: <code class="math inline">a &lt; 0</code>: bounded, though not integrable.</span></p>
-</div>
-</div>
 <p class="otherwise">Otherwise: not decided.</p>
+<p class="ladder-ex fragment" data-fragment-index="1"><span class="mark2">Next to <code class="math inline">g</code></span><span><code class="math inline">x/(1+x^2)</code> is <code class="math inline">(-1, 0, 0)</code> at <span class="c-inf"><code class="math inline">+\infty</code></span>: bounded (<code class="math inline">a &lt; 0</code>), though not integrable (<code class="math inline">a = -1,\ k = 0</code>).</span></p>
 ```
 
 # A sum: one bound per term
