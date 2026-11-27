@@ -145,35 +145,10 @@ continuous needs nothing.
 
 :::class "toc" "toc-focus-2"
 1. The structure of the problem
-2. The idea of the solution
+2. Main ideas
 3. The architecture of the tactic
 4. Examples from the project, and what is not supported
 :::
-
-# Four steps
-
-%%%
-autoAnimate := some true
-%%%
-
-```html
-<p class="ex-centre"><span data-id="run-ex"><code class="math inline">x^{s-1}\,e^{-x}</code></span><span data-id="run-cond"><code class="math inline">\text{on } (0, \infty),\ \ \text{with } s &gt; 0</code></span></p>
-```
-
-# Four steps
-
-%%%
-autoAnimate := some true
-%%%
-
-```html
-<p class="run-box fly"><span class="run-label">The example</span><span data-id="run-ex"><code class="math inline">x^{s-1}\,e^{-x}</code></span><span data-id="run-cond"><code class="math inline">\text{on } (0, \infty),\ \ \text{with } s &gt; 0</code></span></p>
-<ol class="pipeline from-split"><li class="done"><p>Split</p></li><li><p><span class="fragment custom" data-fragment-index="1">Classify</span></p></li><li><p><span class="fragment custom" data-fragment-index="2">Bound</span></p></li><li><p><span class="fragment custom" data-fragment-index="3">Decide</span></p></li></ol>
-<p class="steps"><span class="step">Split</span>the <span class="c-mid">middle</span> <code class="math inline">(0,\infty)</code>, by continuity; the ends <span class="c-zero"><code class="math inline">0^+</code></span> and <span class="c-inf"><code class="math inline">+\infty</code></span>.</p>
-<p class="steps fragment" data-fragment-index="1"><span class="step">Classify</span>every factor is explicit, a power and an exponential: nothing to read from the hypotheses. <code>hs</code> is about <code class="math inline">s</code>; it is used at the last step.</p>
-<p class="steps fragment" data-fragment-index="2"><span class="step">Bound</span>a power times an exponential.</p>
-<p class="steps fragment" data-fragment-index="3"><span class="step">Decide</span>at <span class="c-inf"><code class="math inline">+\infty</code></span> the exponential wins; at <span class="c-zero"><code class="math inline">0^+</code></span>, <code class="math inline">s - 1 &gt; -1</code>, from <code>hs</code>.</p>
-```
 
 # Classify: what do your hypotheses say?
 
@@ -268,10 +243,10 @@ How each elementary factor is placed on the scale:
 </div>
 ```
 
-# A second example, step by step
+# An example, step by step
 
 ```html
-<p class="run-box"><span class="run-label">The second example</span><span class="run-body"><code class="math inline">f(x)\,(-x)^{-1/2}\,e^{x}</code> on <code class="math inline">(-\infty, 0)</code>, <code class="math inline">|f| \le 1</code></span></p>
+<p class="run-box"><span class="run-label">The example</span><span class="run-body"><code class="math inline">f(x)\,(-x)^{-1/2}\,e^{x}</code> on <code class="math inline">(-\infty, 0)</code>, <code class="math inline">|f| \le 1</code></span></p>
 <pre class="lean compact"><code class="nohighlight" data-noescape><span class="kw">example</span> (f : ℝ → ℝ) (hf : Measurable f) (hb : ∀ x, |f x| ≤ 1) :
     IntegrableOn (<span class="kw">fun</span> x ↦ f x * (-x) ^ (-1 / 2 : ℝ) * rexp x) (Iio 0) := <span class="kw">by</span>
   <span class="tac">endpoint_integrability</span></code></pre>
@@ -357,7 +332,7 @@ Conditions on parameters go to a prover: `positivity`, `linarith`, ….
 
 ```html
 <pre class="lean goals fragment" data-fragment-index="1"><code class="nohighlight" data-noescape><span class="kw">example</span> (s : ℝ) : IntegrableOn (<span class="kw">fun</span> x : ℝ ↦ x ^ (s - 1) * rexp (-x)) (Ioi 0) := <span class="kw">by</span>
-  <span class="tac">endpoint_integrability</span>   <span class="cm">-- case nhdsGT  ⊢ 0 &lt; s</span></code></pre>
+  <span class="tac">endpoint_integrability</span>   <span class="cm">-- case nhds0  ⊢ 0 &lt; s</span></code></pre>
 ```
 
 :::fragment (index := 2)
@@ -385,7 +360,7 @@ case atTop:
 </div>
 <div class="why fragment" data-fragment-index="2">
 <p class="why-h"><span class="c-end">only an upper bound, <code class="math inline">O</code></span><span><code class="math inline">\sin x / x^{3/2}</code> on <code class="math inline">(0, 1]</code> is integrable; <code>(h : ∀ x : ℝ, |Real.sin x| ≤ |x|)</code> closes it.</span></p>
-<pre class="lean msg"><code class="nohighlight" data-noescape>case nhdsGT:
+<pre class="lean msg"><code class="nohighlight" data-noescape>case nhds0:
   • the tactic only bounds the integrand `fun x ↦ sin x / x ^ (3 / 2)` from above,
     up to a constant factor, by `fun t ↦ t ^ (-(3 / 2))`, which is not proved integrable:
     ◦ the power `a = -(3 / 2)` of `t` does not satisfy `-1 &lt; a`</code></pre>
@@ -521,7 +496,7 @@ of modular forms: a definition, which the tactic does not unfold.
 <div class="fragment fade-out" data-fragment-index="1">
 <p><strong>As stated</strong>: all three pieces are left.</p>
 <pre class="lean goals"><code class="nohighlight" data-noescape>case locallyIntegrableOn  ⊢ LocallyIntegrableOn (Φ₆ r) (Ioi 1) volume
-case nhdsGT               ⊢ IntegrableAtFilter (Φ₆ r) (nhdsWithin 1 (Ioi 1)) volume
+case nhds1                ⊢ IntegrableAtFilter (Φ₆ r) (nhdsWithin 1 (Ioi 1)) volume
 case atTop                ⊢ IntegrableAtFilter (Φ₆ r) atTop volume</code></pre>
 <p class="note">Contexts omitted; <code>nhdsWithin 1 (Ioi 1)</code> is how <code>𝓝[&gt;] 1</code> prints.</p>
 </div>
@@ -766,7 +741,7 @@ both are kept: their sum, an upper bound only.
 * `continuity`: `fun_prop` proves the continuity up to pointwise side conditions it cannot
   discharge, such as `∀ x ∈ Ioi 2, x ^ 2 - 1 ≠ 0`; these are left.
 * `locallyIntegrableOn`: the continuity is not proved at all; the middle goal is left as it is.
-* `atBot` or `nhdsGT`, then `nhdsLT` or `atTop`: the ends. A condition on a parameter is named
+* `atBot` or `nhds0`, then `nhds1` or `atTop`: the ends, a finite end being named after the end. A condition on a parameter is named
   after its end.
 
 # $`\Phi_1`: a sharper bound, read on the scale
